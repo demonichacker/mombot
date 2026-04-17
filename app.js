@@ -364,7 +364,7 @@ bot.on('playerJoin', async (user) => {
 
 		await new Promise(r => setTimeout(r, 800)); // Slight delay for better UX
 		
-		await bot.message.send(`Welcome to McDonalds! 🍔🍟✨ @${username}`);
+		await bot.message.send(`Welcome to the room! ✨ @${username}`);
 		console.log(`[GREETING SENT] to ${username}`);
 	} catch (err) {
 		console.error(`[GREETING ERROR] ${err?.message || String(err)}`);
@@ -1637,8 +1637,8 @@ const COMMAND_DISPATCHER = {
 		await performBotEmote(EMOTE_MAP[name] || name);
 	},
 	'!emotes': async (sender, args, isDm) => {
-		for (let i = 0; i < EMOTE_KEYS.length; i += 15) {
-			const chunk = EMOTE_KEYS.slice(i, i + 15).map((name, idx) => `${i + idx + 1}. ${name}`);
+		for (let i = 0; i < EMOTE_KEYS.length; i += 10) {
+			const chunk = EMOTE_KEYS.slice(i, i + 10).map((name, idx) => `${i + idx + 1}. ${name}`);
 			// Force type to true (whisper) if it's not already in an inbox DM
 			await send(sender.id, `Emotes: ${chunk.join(', ')}`, isDm || true);
 			await delay(500);
@@ -2209,6 +2209,10 @@ const COMMAND_DISPATCHER = {
 		const roomState = await getRoomData(bot.roomId);
 		roomState.spawnPos = { x: pos.x, y: pos.y, z: pos.z, facing: pos.facing || 'FrontRight' };
 		await syncRoomData(bot.roomId, roomState);
+		
+		// Move bot immediately
+		bot.move.walk(pos.x, pos.y, pos.z, pos.facing || 'FrontRight');
+		
 		send(isDm ? sender.id : null, 'Spawn set.', isDm);
 	},
 	'!setvipspawn': async (sender, args, isDm) => {
@@ -2217,6 +2221,10 @@ const COMMAND_DISPATCHER = {
 		const roomState = await getRoomData(bot.roomId);
 		roomState.vipSpawnPos = { x: pos.x, y: pos.y, z: pos.z, facing: pos.facing || 'FrontRight' };
 		await syncRoomData(bot.roomId, roomState);
+		
+		// Move bot immediately
+		bot.move.walk(pos.x, pos.y, pos.z, pos.facing || 'FrontRight');
+		
 		send(isDm ? sender.id : null, 'VIP spawn set.', isDm);
 	},
 	'!whereami': async (sender, args, isDm) => {
